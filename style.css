@@ -1,0 +1,147 @@
+/* --- Estilos Generales y Reseteo --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #f5f5f5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Encabezado --- */
+header {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background: linear-gradient(to bottom, #1a1a1a, #121212);
+}
+
+header .logo {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1rem;
+    color: #a0a0a0;
+    font-weight: 300;
+}
+
+/* --- Galería de Imágenes (Diseño Deslizante) --- */
+.gallery-container {
+    position: relative;
+    max-width: 1000px;
+    width: 90%;
+    height: 500px;
+    margin: 1rem auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    z-index: 1;
+}
+
+.gallery-item.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Textos sobre las imágenes --- */
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2.5rem 2rem 1.5rem 2rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+    color: #ffffff;
+}
+
+.caption h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.caption p {
+    font-size: 1rem;
+    color: #e0e0e0;
+    font-weight: 300;
+}
+
+/* --- Botones de Control --- */
+.gallery-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1.5rem 0 3rem 0;
+}
+
+.gallery-controls button {
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.gallery-controls button:hover {
+    background-color: #ffffff;
+    color: #121212;
+}
+
+/* --- Pie de Página --- */
+footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #0a0a0a;
+    font-size: 0.85rem;
+    color: #666666;
+    border-top: 1px solid #1a1a1a;
+}
+
+/* --- Adaptabilidad para Móviles --- */
+@media (max-width: 768px) {
+    .gallery-container {
+        height: 350px;
+    }
+    
+    header .logo {
+        font-size: 2rem;
+    }
+
+    .caption h3 {
+        font-size: 1.4rem;
+    }
+}
